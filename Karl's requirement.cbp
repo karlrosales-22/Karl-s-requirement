@@ -1,40 +1,85 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
-<CodeBlocks_project_file>
-	<FileVersion major="1" minor="6" />
-	<Project>
-		<Option title="Karl&apos;s requirement" />
-		<Option pch_mode="2" />
-		<Option compiler="gcc" />
-		<Build>
-			<Target title="Debug">
-				<Option output="bin/Debug/Karl&apos;s requirement" prefix_auto="1" extension_auto="1" />
-				<Option object_output="obj/Debug/" />
-				<Option type="1" />
-				<Option compiler="gcc" />
-				<Compiler>
-					<Add option="-g" />
-				</Compiler>
-			</Target>
-			<Target title="Release">
-				<Option output="bin/Release/Karl&apos;s requirement" prefix_auto="1" extension_auto="1" />
-				<Option object_output="obj/Release/" />
-				<Option type="1" />
-				<Option compiler="gcc" />
-				<Compiler>
-					<Add option="-O2" />
-				</Compiler>
-				<Linker>
-					<Add option="-s" />
-				</Linker>
-			</Target>
-		</Build>
-		<Compiler>
-			<Add option="-Wall" />
-			<Add option="-fexceptions" />
-		</Compiler>
-		<Unit filename="main.cpp" />
-		<Extensions>
-			<lib_finder disable_auto="1" />
-		</Extensions>
-	</Project>
-</CodeBlocks_project_file>
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    int employeeID;
+    string employeeName;
+    int timeIn, timeOut;
+    int totalHours;
+    int choice;
+
+
+    cout << "   EMPLOYEE ATTENDANCE SYSTEM\n";
+
+
+    cout << "Enter Employee ID  : ";
+    cin >> employeeID;
+
+    cout << "Enter Employee Name: ";
+    cin >> employeeName;
+
+    cout << "\nEmployee Information\n";
+    cout << "Employee ID        : " << employeeID << endl;
+    cout << "Employee Name      : " << employeeName << endl;
+
+    cout << "       ATTENDANCE MENU\n";
+
+    cout << "[1] Time In\n";
+    cout << "[2] Time Out\n";
+
+    cout << "Enter your choice: ";
+    cin >> choice;
+
+    if (choice == 1) {
+
+        cout << "\nEnter Time In (24-hour format): ";
+        cin >> timeIn;
+
+        if (timeIn <= 8) {
+            cout << "\nAttendance Status         : ON TIME\n";
+        }
+        else {
+            cout << "\nAttendance Status         : LATE\n";
+        }
+
+        cout << "Time In: " << timeIn << ":00\n";
+
+    }
+
+    else if (choice == 2) {
+
+        cout << "\nEnter Time In (24-hour format): ";
+        cin >> timeIn;
+
+        cout << "Enter Time Out (24-hour format) : ";
+        cin >> timeOut;
+
+        if (timeOut > timeIn) {
+
+            totalHours = timeOut - timeIn;
+
+            cout << "\n========== TIMESHEET ==========\n";
+            cout << "Employee ID                : " << employeeID << endl;
+            cout << "Employee Name              : " << employeeName << endl;
+            cout << "Time In: " << timeIn << "  :00\n";
+            cout << "Time Out: " << timeOut << ":00\n";
+            cout << "Total Working Hours        : "
+                 << totalHours << " hours\n";
+
+        }
+
+        else {
+            cout << "\nInvalid Time Out!\n";
+        }
+
+    }
+
+    else {
+        cout << "\nInvalid Choice!\n";
+    }
+
+    cout << "       THANK YOU!\n";
+
+    return 0;
+}
